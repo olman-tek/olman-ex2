@@ -22,3 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
 });
+
+    Route::get('/equipos/crear', [EquipoController::class, 'create'])
+        ->name('equipos.create');
+    Route::post('/equipos', [EquipoController::class, 'store'])
+        ->name('equipos.store');
