@@ -26,6 +26,16 @@
                 <td>
                     <a href="{{ route('equipos.edit', $equipo->id) }}">Editar</a>
                 </td>
+                                <td>
+                    <a href="{{ route('equipos.edit', $equipo->id) }}">Editar</a>
+                    <form method="POST"
+                        action="{{ route('equipos.destroy', $equipo->id) }}"
+                        onsubmit="return confirm('¿Eliminar este equipo?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
             </tr>
         @empty
             <tr><td colspan="7">No hay equipos registrados.</td></tr>

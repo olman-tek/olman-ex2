@@ -28,7 +28,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/equipos', [EquipoController::class, 'store'])
         ->name('equipos.store');
 
-    Route::get('/equipos/{id}/editar', [EquipoController::class, 'edit'])
+Route::get('/equipos/{id}/editar', [EquipoController::class, 'edit'])
         ->whereNumber('id')->name('equipos.edit');
-    Route::put('/equipos/{id}', [EquipoController::class, 'update'])
+Route::put('/equipos/{id}', [EquipoController::class, 'update'])
         ->whereNumber('id')->name('equipos.update');
+Route::delete('/equipos/{id}', [EquipoController::class, 'destroy'])
+        ->whereNumber('id')->name('equipos.destroy');
